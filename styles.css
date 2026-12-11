@@ -1,0 +1,196 @@
+/* Guarantee hidden utility always overrides flex utilities on JS-toggled containers */
+.phone-screen.hidden,
+.faq-answer.hidden,
+#lock-notification-card.hidden,
+#lock-replay-wrap.hidden,
+#optin-sheet.hidden,
+#low-rating-sheet.hidden,
+#action-sheet-backdrop.hidden,
+#phone-bottom-nav.hidden,
+#phone-toast.hidden,
+#phone-toast-icon.hidden,
+#phone-toast-undo.hidden,
+#low-rating-gate-alert.hidden,
+#help-low-rating-alert.hidden,
+#category-dropdown-menu.hidden,
+#add-btn-icon.hidden,
+#job-pro-photo.hidden,
+#job-pro-fallback.hidden {
+  display: none !important;
+}
+
+/* Exact Material Symbols styling from Stitch reference screens */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Hide scrollbars on horizontal category strip while keeping swipe/scroll smooth */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle internal scrollbar for phone screen */
+.phone-screen::-webkit-scrollbar {
+  width: 4px;
+}
+.phone-screen::-webkit-scrollbar-track {
+  background: transparent;
+}
+.phone-screen::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.25);
+  border-radius: 9999px;
+}
+
+/* Walkthrough Step Card States */
+.step-card {
+  background-color: #FFFFFF;
+  border-color: #E2E4E8;
+}
+.step-card:hover {
+  border-color: #71717A;
+}
+.step-card .step-badge {
+  background-color: #F1F2F5;
+  color: #52525B;
+}
+
+.step-card.is-active {
+  background-color: #FFFFFF;
+  border-color: #0F0F12;
+  box-shadow: 0 4px 16px -4px rgba(15, 15, 18, 0.12);
+}
+.step-card.is-active .step-badge {
+  background-color: #0F0F12;
+  color: #FFFFFF;
+}
+.step-card.is-active .step-active-tag {
+  display: inline-flex;
+}
+
+/* Sample Booking Star Control Buttons */
+.control-star-btn {
+  background-color: #F7F7F9;
+  border-color: #E2E4E8;
+  color: #52525B;
+}
+.control-star-btn:hover {
+  border-color: #0F0F12;
+}
+.control-star-btn.is-filled {
+  background-color: #FFFBEB;
+  border-color: #C88A1E;
+  color: #111114;
+}
+.control-star-btn.is-filled .material-symbols-outlined {
+  color: #C88A1E;
+  font-variation-settings: 'FILL' 1;
+}
+.control-star-btn.is-selected {
+  box-shadow: 0 0 0 2px #0F0F12;
+}
+
+/* In-phone Bottom Sheet Animation using Stitch surface-enter token */
+@keyframes sheetSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sheet-panel {
+  animation: sheetSlideUp 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* FAQ Accordion Chevron Rotation */
+.faq-item.is-open .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* =========================================================
+   SCREEN 0: iOS LOCK SCREEN STYLING & TRANSITIONS
+   ========================================================= */
+.lock-wallpaper {
+  background:
+    radial-gradient(125% 52% at 50% 6%, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, #0B0D14 0%, #0F131E 50%, #141824 100%);
+}
+
+.lock-notif-card {
+  background-color: rgba(244, 245, 247, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: opacity 240ms cubic-bezier(0.3, 0, 1, 1), transform 240ms cubic-bezier(0.3, 0, 1, 1);
+}
+
+.lock-notif-card.is-dismissing {
+  opacity: 0;
+  transform: translateY(22px) scale(0.97);
+  pointer-events: none;
+}
+
+@keyframes lockNotifEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.lock-notif-enter {
+  animation: lockNotifEnter 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes appOpenReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.app-open-anim {
+  animation: appOpenReveal 280ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+#lock-screen-reset-btn.is-lock-active {
+  background-color: #0F0F12;
+  border-color: #0F0F12;
+  color: #FFFFFF;
+}
+
+/* Responsive phone viewport height on shorter screens */
+@media (max-width: 440px) {
+  .phone-bezel {
+    padding: 8px;
+    border-radius: 32px;
+  }
+  #phone-viewport {
+    height: 760px;
+    border-radius: 24px;
+  }
+}

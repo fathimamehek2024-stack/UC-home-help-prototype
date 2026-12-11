@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Try UC Home Help — Interactive Prototype</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'rating-gold': '#C88A1E',
+        'success': '#0D6E5D',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EF',
+        'on-success-container': '#00382E',
+        'urgent-surface': '#FFF0ED',
+        'on-urgent-surface': '#670500',
+        'light-primary': '#0F0F12',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#27272A',
+        'light-on-primary-container': '#F4F4F5',
+        'light-secondary': '#52525B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F4F4F5',
+        'light-on-secondary-container': '#18181B',
+        'light-tertiary': '#C88A1E',
+        'light-on-tertiary': '#2F2F2F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#111114',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F7F9',
+        'light-surface-container': '#F1F2F5',
+        'light-surface-container-high': '#E8EAEE',
+        'light-surface-container-highest': '#DFE1E6',
+        'light-on-surface': '#111114',
+        'light-surface-variant': '#F4F4F6',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E2E4E8',
+        'dark-primary': '#F4F4F5',
+        'dark-on-primary': '#0F0F12',
+        'dark-primary-container': '#27272A',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#A1A1AA',
+        'dark-on-secondary': '#0F0F12',
+        'dark-secondary-container': '#27272A',
+        'dark-on-secondary-container': '#F4F4F5',
+        'dark-tertiary': '#FBBF24',
+        'dark-on-tertiary': '#451A03',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121215',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#121215',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#1F1F23',
+        'dark-surface-container-high': '#27272A',
+        'dark-surface-container-highest': '#323236',
+        'dark-on-surface': '#F4F4F5',
+        'dark-surface-variant': '#27272A',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#F3F4F6] text-light-on-surface font-body antialiased min-h-screen">
+
+  <div class="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-10 py-6 lg:py-10 min-h-screen flex flex-col">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start flex-1">
+
+      <!-- LEFT PANEL: Walkthrough & Controls -->
+      <aside class="lg:col-span-6 xl:col-span-7 flex flex-col gap-6">
+
+        <!-- Header -->
+        <header class="flex flex-col gap-3">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <span class="w-5 h-5 rounded-[5px] bg-light-primary text-light-on-primary inline-flex items-center justify-center font-display text-[10px] font-bold tracking-tight">UC</span>
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Interactive Product Prototype</span>
+          </div>
+          <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface tracking-tight">Try UC Home Help</h1>
+          <p class="font-body text-body-md sm:text-[15px] sm:leading-[23px] text-light-on-surface-variant max-w-[540px]">
+            An in-app post-job home-care hub for Urban Company that keeps trusted pros, live chat, and quick rebooking handy after an incident-free repair.
+          </p>
+        </header>
+
+        <!-- Three Clickable Step Cards -->
+        <section aria-labelledby="walkthrough-steps-heading" class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 id="walkthrough-steps-heading" class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Walkthrough Steps</h2>
+            <span id="saved-summary-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">
+              <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+              <span id="left-saved-count-text">3 saved in My List</span>
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-2.5" role="tablist" aria-label="Prototype screens">
+            <!-- Step 1 Card: Help Tab -->
+            <button
+              type="button"
+              role="tab"
+              id="step-card-help"
+              data-screen-target="help"
+              aria-selected="false"
+              onclick="switchScreen('help')"
+              class="step-card group w-full text-left rounded-lg p-4 border transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            >
+              <div class="flex items-start gap-3.5">
+                <span class="step-badge w-7 h-7 rounded-full flex items-center justify-center font-label text-label-md shrink-0 mt-0.5 transition-colors duration-state-change">1</span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-title text-title-md text-light-on-surface">Help Tab</span>
+                    <span class="step-active-tag hidden px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">Active</span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5">
+                    View UC Home Help · My List, support rows, and Call Customer Support
+                  </p>
+                </div>
+              </div>
+            </button>
+
+            <!-- Step 2 Card: UC Home Help Hub -->
+            <button
+              type="button"
+              role="tab"
+              id="step-card-hub"
+              data-screen-target="hub"
+              aria-selected="false"
+              onclick="switchScreen('hub')"
+              class="step-card group w-full text-left rounded-lg p-4 border transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            >
+              <div class="flex items-start gap-3.5">
+                <span class="step-badge w-7 h-7 rounded-full flex items-center justify-center font-label text-label-md shrink-0 mt-0.5 transition-colors duration-state-change">2</span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-title text-title-md text-light-on-surface">UC Home Help Hub</span>
+                    <span class="step-active-tag hidden px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">Active</span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5">
+                    Browse Home Services, View more services, and Live Chat / Rebook saved pros
+                  </p>
+                </div>
+              </div>
+            </button>
+
+            <!-- Step 3 Card: Post-Rating Opt-In -->
+            <button
+              type="button"
+              role="tab"
+              id="step-card-optin"
+              data-screen-target="optin"
+              aria-selected="false"
+              onclick="switchScreen('optin')"
+              class="step-card group w-full text-left rounded-lg p-4 border transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            >
+              <div class="flex items-start gap-3.5">
+                <span class="step-badge w-7 h-7 rounded-full flex items-center justify-center font-label text-label-md shrink-0 mt-0.5 transition-colors duration-state-change">3</span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-title text-title-md text-light-on-surface">Post-Rating Opt-In</span>
+                    <span class="step-active-tag hidden px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">Active</span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5">
+                    Rate 3–5★ to save to My List, or 1–2★ to route to support
+                  </p>
+                </div>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- Sample Booking Controls -->
+        <section aria-labelledby="booking-controls-heading" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-4 shadow-sm">
+          <div class="flex items-center justify-between gap-3 flex-wrap">
+            <div class="flex flex-col">
+              <h2 id="booking-controls-heading" class="font-title text-title-md text-light-on-surface">Sample Booking Controls</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Live-updates the completed job card and rating gate in Step 3.</p>
+            </div>
+            <button
+              type="button"
+              id="restart-demo-btn"
+              onclick="restartDemo()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-light-primary hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            >
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restart_alt</span>
+              <span>Restart</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Service Category Combobox (Dropdown + Input) -->
+            <div class="flex flex-col gap-1.5 relative">
+              <label for="control-category-input" class="font-label text-label-md text-light-on-surface">Service Category</label>
+              <div class="relative flex items-center">
+                <input
+                  id="control-category-input"
+                  type="text"
+                  value=""
+                  autocomplete="off"
+                  placeholder="Select service"
+                  aria-expanded="false"
+                  aria-controls="category-dropdown-menu"
+                  class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest pl-3 pr-9 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                >
+                <button
+                  type="button"
+                  id="category-dropdown-toggle"
+                  aria-label="Toggle service category options"
+                  onclick="toggleCategoryDropdown()"
+                  class="absolute right-1.5 w-7 h-7 rounded-sm flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors"
+                >
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+                </button>
+              </div>
+              <div
+                id="category-dropdown-menu"
+                role="listbox"
+                aria-label="Service categories"
+                class="hidden absolute left-0 right-0 top-[calc(100%+4px)] z-30 max-h-56 overflow-y-auto rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-lg py-1"
+              ></div>
+            </div>
+
+            <!-- Pro Name Input -->
+            <div class="flex flex-col gap-1.5">
+              <label for="control-pro-input" class="font-label text-label-md text-light-on-surface">Pro Name</label>
+              <input
+                id="control-pro-input"
+                type="text"
+                value=""
+                placeholder="Enter pro name"
+                class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+              >
+            </div>
+          </div>
+
+          <!-- Star Rating Selector -->
+          <div class="flex flex-col gap-2 pt-1">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="font-label text-label-md text-light-on-surface">Star Rating</span>
+              <span id="control-gate-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums">
+                Select 1–5★ to preview gate
+              </span>
+            </div>
+            <div id="control-star-buttons" class="grid grid-cols-5 gap-2" role="radiogroup" aria-label="Sample booking star rating">
+              <button type="button" data-star="1" onclick="updateBookingRating(1)" class="control-star-btn rounded-md border px-2 py-2 flex items-center justify-center gap-1 font-label text-label-md transition-all duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">star</span>
+                <span class="tabular-nums">1</span>
+              </button>
+              <button type="button" data-star="2" onclick="updateBookingRating(2)" class="control-star-btn rounded-md border px-2 py-2 flex items-center justify-center gap-1 font-label text-label-md transition-all duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">star</span>
+                <span class="tabular-nums">2</span>
+              </button>
+              <button type="button" data-star="3" onclick="updateBookingRating(3)" class="control-star-btn rounded-md border px-2 py-2 flex items-center justify-center gap-1 font-label text-label-md transition-all duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">star</span>
+                <span class="tabular-nums">3</span>
+              </button>
+              <button type="button" data-star="4" onclick="updateBookingRating(4)" class="control-star-btn rounded-md border px-2 py-2 flex items-center justify-center gap-1 font-label text-label-md transition-all duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">star</span>
+                <span class="tabular-nums">4</span>
+              </button>
+              <button type="button" data-star="5" onclick="updateBookingRating(5)" class="control-star-btn rounded-md border px-2 py-2 flex items-center justify-center gap-1 font-label text-label-md transition-all duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">star</span>
+                <span class="tabular-nums">5</span>
+              </button>
+            </div>
+
+            <!-- 1-2★ Quality Gate Inline Warning Banner -->
+            <div
+              id="low-rating-gate-alert"
+              role="alert"
+              class="hidden mt-1 rounded-lg bg-[#FFF4ED] border border-[#E07A3F] px-3.5 py-3 flex items-start gap-2.5 text-left"
+            >
+              <span class="material-symbols-outlined text-[19px] text-[#D96B27] shrink-0 mt-0.5" aria-hidden="true">warning</span>
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <span class="font-title text-title-sm text-[#111827]">Cannot add to My List</span>
+                <p class="font-body text-body-sm text-[#111827]/80">
+                  Only smooth, 3–5★ rated bookings are eligible to be saved to Home Help (My List).
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer Disclaimer -->
+        <footer class="pt-1 border-t border-light-outline-variant/70">
+          <p class="font-body text-body-sm text-light-on-surface-variant">
+            Student/PM case study prototype. Not affiliated with Urban Company. Illustrative sample data only.
+          </p>
+        </footer>
+      </aside>
+
+      <!-- RIGHT PANEL: Interactive 390px Phone Frame -->
+      <main class="lg:col-span-6 xl:col-span-5 flex flex-col items-center lg:sticky lg:top-8">
+        <!-- Unobtrusive Presentation Control Bar above Phone Frame -->
+        <div class="w-full max-w-[414px] flex items-center justify-between gap-2 px-2 mb-2.5">
+          <span id="phone-stage-label" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Screen 0 · iOS Lock Screen</span>
+          <button
+            type="button"
+            id="lock-screen-reset-btn"
+            onclick="openLockScreen()"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-light-primary transition-colors duration-state-change shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          >
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+            <span>Lock Screen</span>
+          </button>
+        </div>
+
+        <div class="phone-bezel w-full max-w-[414px] rounded-[42px] bg-[#16161A] p-[12px] shadow-[0_24px_60px_-16px_rgba(15,15,18,0.28)] ring-1 ring-black/15">
+          <!-- 390px Interactive App Viewport -->
+          <div
+            id="phone-viewport"
+            class="relative w-full max-w-[390px] sm:w-[390px] h-[808px] mx-auto rounded-[32px] overflow-hidden bg-[#0B0D14] flex flex-col transition-colors duration-200"
+          >
+            <!-- Subtle Device Status Bar -->
+            <div id="phone-status-bar" class="shrink-0 h-9 px-6 flex items-center justify-between text-[11px] font-label font-semibold select-none z-20 transition-colors duration-200 bg-[#0B0D14] text-white">
+              <span class="tabular-nums">9:41</span>
+              <div id="phone-dynamic-island" class="w-24 h-[22px] rounded-full bg-black ring-1 ring-white/10 mx-auto" aria-hidden="true"></div>
+              <div class="flex items-center gap-1.5" aria-hidden="true">
+                <span class="material-symbols-outlined text-[14px]">signal_cellular_alt</span>
+                <span class="material-symbols-outlined text-[14px]">wifi</span>
+                <span class="material-symbols-outlined text-[15px]">battery_full</span>
+              </div>
+            </div>
+
+            <!-- =========================================================
+                 SCREEN 0: INTERACTIVE iOS LOCK SCREEN
+                 ========================================================= -->
+            <div id="screen-lock" class="phone-screen lock-wallpaper flex-1 overflow-hidden text-white flex flex-col justify-between px-4 pt-9 pb-3 select-none">
+              <!-- iOS Lock Screen Clock -->
+              <div class="flex flex-col items-center text-center">
+                <span class="font-body text-[16px] leading-[22px] font-medium tracking-[0.015em] text-white/85">Saturday, 12 December</span>
+                <span class="font-display text-[80px] leading-[0.98] font-bold tracking-[-0.03em] text-white tabular-nums mt-1.5">9:41</span>
+              </div>
+
+              <!-- Bottom Notification & Open App Controls -->
+              <div class="flex flex-col items-center gap-4 w-full">
+                <!-- Rich Urban Company Notification Card -->
+                <article
+                  id="lock-notification-card"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Urban Company notification: Save your completed service to Home Help"
+                  onclick="openAppFromLock('help')"
+                  onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openAppFromLock('help'); }"
+                  class="lock-notif-card w-full rounded-3xl p-4 border border-white/60 shadow-[0_20px_44px_-12px_rgba(0,0,0,0.55)] cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  <!-- Top Row: UC App Icon + App Name + Timestamp -->
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <div class="w-7 h-7 rounded-[7px] bg-black text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <span class="font-display text-[11px] font-bold tracking-tight">UC</span>
+                      </div>
+                      <span class="font-body text-[13px] font-medium text-[#6B7280] truncate">Urban Company</span>
+                    </div>
+                    <span class="font-body text-[12px] text-[#6B7280] shrink-0">now</span>
+                  </div>
+
+                  <!-- Notification Title & Body -->
+                  <div class="mt-2.5 flex flex-col gap-1">
+                    <h2 class="font-headline text-[15px] leading-[20px] font-bold text-[#111827] tracking-[-0.01em]">
+                      Save your completed service to Home Help
+                    </h2>
+                    <p class="font-body text-[13px] leading-[18.5px] text-[#374151]">
+                      Your 3–5★ home-care visit is complete. Open Home Help to name and save this service to My List for one-tap chat or rebooking next time.
+                    </p>
+                  </div>
+
+                  <!-- Side-by-Side Action Buttons -->
+                  <div class="mt-3.5 grid grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      onclick="event.stopPropagation(); openAppFromLock('help')"
+                      class="w-full py-2.5 px-3 rounded-xl bg-[#111827] text-white font-label text-[13px] font-bold hover:bg-[#1F2937] active:scale-[0.98] transition-all duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+                    >
+                      Open Home Help
+                    </button>
+                    <button
+                      type="button"
+                      onclick="event.stopPropagation(); dismissLockNotification()"
+                      class="w-full py-2.5 px-3 rounded-xl bg-white text-[#111827] font-label text-[13px] font-bold border border-black/10 hover:bg-[#F3F4F6] active:scale-[0.98] transition-all duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+                    >
+                      Not now
+                    </button>
+                  </div>
+                </article>
+
+                <!-- Subtle Replay Link (visible when notification is dismissed) -->
+                <div id="lock-replay-wrap" class="hidden py-1">
+                  <button
+                    type="button"
+                    onclick="restoreLockNotification()"
+                    class="font-body text-[12px] font-medium text-white/65 hover:text-white underline underline-offset-4 transition-colors"
+                  >
+                    Show notification again
+                  </button>
+                </div>
+
+                <!-- Bottom Translucent Pill CTA -->
+                <button
+                  type="button"
+                  onclick="openAppFromLock('help')"
+                  class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/[0.16] border border-white/25 text-white font-label text-[13px] font-semibold tracking-[0.01em] backdrop-blur-md active:scale-[0.98] transition-all duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  <span>Open the app ↑</span>
+                </button>
+
+                <!-- iOS Home Indicator -->
+                <div class="w-32 h-[4px] rounded-full bg-white/35 mt-1" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <!-- =========================================================
+                 SCREEN 3: POST-RATING OPT-IN (post_rating_opt_in_2.html)
+                 ========================================================= -->
+            <div id="screen-optin" class="phone-screen hidden flex-1 overflow-y-auto bg-dark-surface text-dark-on-surface flex flex-col justify-between">
+              <!-- Dimmed Completed Job Backdrop -->
+              <div class="px-page-margin pt-gutter-xl pb-gutter-lg flex flex-col gap-gutter-lg">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <h1 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Job Completed</h1>
+                  <button type="button" onclick="showPhoneToast('Signed in · UC Member')" aria-label="Account profile" class="w-9 h-9 rounded-full bg-dark-surface-container-high flex items-center justify-center text-dark-on-surface hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+                  </button>
+                </header>
+
+                <!-- Completed Job Card -->
+                <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs min-w-0">
+                    <h2 id="job-category-title" class="font-title text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">Plumbing Repair</h2>
+                    <div class="flex items-center gap-gutter-xs">
+                      <span id="job-rating-label" class="font-label text-label-md text-dark-on-surface tabular-nums" data-design-text-token="label-md">5 Stars</span>
+                      <div id="job-rating-stars" class="flex items-center text-rating-gold" aria-label="5 out of 5 stars">
+                        <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+                        <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+                        <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+                        <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+                        <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+                      </div>
+                    </div>
+                    <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Completed Today</p>
+                    <p id="job-pro-name" class="font-body text-body-sm text-dark-on-surface pt-gutter-xs truncate" data-design-text-token="body-sm">Your Pro: Rajesh K.</p>
+                  </div>
+                  <div class="relative w-24 h-24 rounded-md overflow-hidden shrink-0 bg-dark-surface-container-high flex items-center justify-center">
+                    <img
+                      id="job-pro-photo"
+                      src="https://lh3.googleusercontent.com/aida/ALJJyrBTxx1F36sl3MuXI7owRZ-kr6AB2ZJcmggOMXtRGZu7DzhDdWJiwqbcst1j0lBBICNPIRaxCHVYcomVbjwYiztvUf_Hdt6xQGDwStQpOjpQhO4jXXbnyba90UO8RtL6GwAXuEj_hHaRuY-a3nOMJtox2mUSsr_usMj0J9kL9BcqeCRNifoVqRsSSivsTjmMP4VoQSCbYszIfYwSR0tuRSo6GR4-ltWvsIgS5sZmqF7eed7f870"
+                      alt="Rajesh K., Urban Company specialist"
+                      onerror="this.classList.add('hidden'); document.getElementById('job-pro-fallback').classList.remove('hidden');"
+                      class="w-24 h-24 rounded-md object-cover shrink-0"
+                    >
+                    <div id="job-pro-fallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-dark-surface-container-high text-dark-on-surface-variant gap-1">
+                      <span id="job-pro-fallback-icon" class="material-symbols-outlined text-[30px] text-dark-on-surface">plumbing</span>
+                      <span id="job-pro-initials" class="font-label text-label-sm text-dark-on-surface-variant">RK</span>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Interactive Rating Strip -->
+                <div class="rounded-lg bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Your rating</span>
+                    <span id="rating-status-text" class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">5/5 · Incident-free</span>
+                  </div>
+                  <div id="rating-buttons" class="flex items-center justify-between px-gutter-sm" role="radiogroup" aria-label="Rate your completed job">
+                    <button type="button" onclick="updateBookingRating(1)" aria-label="1 star" class="p-gutter-xs text-rating-gold transition-transform duration-state-change ease-state-change hover:scale-110"><span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span></button>
+                    <button type="button" onclick="updateBookingRating(2)" aria-label="2 stars" class="p-gutter-xs text-rating-gold transition-transform duration-state-change ease-state-change hover:scale-110"><span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span></button>
+                    <button type="button" onclick="updateBookingRating(3)" aria-label="3 stars" class="p-gutter-xs text-rating-gold transition-transform duration-state-change ease-state-change hover:scale-110"><span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span></button>
+                    <button type="button" onclick="updateBookingRating(4)" aria-label="4 stars" class="p-gutter-xs text-rating-gold transition-transform duration-state-change ease-state-change hover:scale-110"><span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span></button>
+                    <button type="button" onclick="updateBookingRating(5)" aria-label="5 stars" class="p-gutter-xs text-rating-gold transition-transform duration-state-change ease-state-change hover:scale-110"><span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span></button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Opt-In Sheet (3-5 Stars · CUJ 1) -->
+              <section id="optin-sheet" aria-labelledby="optin-title" class="rounded-t-xl bg-light-surface-container-lowest text-light-on-surface px-gutter-xl pt-gutter-md pb-gutter-xl flex flex-col items-center text-center gap-gutter-lg shadow-lg">
+                <div class="w-10 h-1 rounded-full bg-light-outline-variant" aria-hidden="true"></div>
+
+                <div class="flex flex-col gap-gutter-sm max-w-[300px]">
+                  <h2 id="optin-title" class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">Keep UC Home Help handy for your home?</h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Get instant chat and quick rebooking for your home needs—no searching required.</p>
+                </div>
+
+                <div class="w-full flex flex-col gap-gutter-md pt-gutter-xs">
+                  <input
+                    id="optin-custom-name-input"
+                    type="text"
+                    placeholder="Optional: custom name (e.g. Kitchen Plumbing)"
+                    autocomplete="off"
+                    class="w-full rounded-md border border-light-outline-variant bg-[#F4F5F7] px-3 py-2.5 font-body text-body-sm text-[#111827] placeholder:text-[#6B7280] focus:bg-white focus:border-[#111827] focus:ring-1 focus:ring-[#111827]"
+                  >
+                  <!-- COMPONENT: button-primary -->
+                  <button
+                    id="add-to-list-btn"
+                    data-component-id="button-primary"
+                    data-component-type="button"
+                    data-component-variant="primary"
+                    type="button"
+                    onclick="confirmAddBooking()"
+                    class="w-full inline-flex items-center justify-center gap-2 px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                  >
+                    <span id="add-btn-icon" class="hidden material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                    <span id="add-btn-label" data-design-text-token="label-lg">Add to My List</span>
+                  </button>
+
+                  <button
+                    id="optin-secondary-btn"
+                    type="button"
+                    onclick="handleOptInSecondary()"
+                    class="w-full py-gutter-xs font-label text-label-lg text-light-on-surface underline underline-offset-4 hover:text-light-on-surface-variant transition-colors duration-state-change ease-state-change"
+                  >
+                    <span id="optin-secondary-label" data-design-text-token="label-lg">Skip</span>
+                  </button>
+                </div>
+              </section>
+
+              <!-- Bottom Support Sheet (1-2 Stars · Quality Gate & Issue Resolution) -->
+              <section id="low-rating-sheet" aria-labelledby="support-sheet-title" class="hidden rounded-t-xl bg-light-surface-container-lowest text-light-on-surface px-gutter-xl pt-gutter-md pb-gutter-xl flex flex-col items-center text-center gap-gutter-md shadow-lg">
+                <div class="w-10 h-1 rounded-full bg-light-outline-variant" aria-hidden="true"></div>
+
+                <!-- Warm-Amber Quality Gate Warning Banner -->
+                <div role="alert" class="w-full rounded-lg bg-[#FFF4ED] border border-[#E07A3F] px-3 py-2.5 flex items-start gap-2 text-left">
+                  <span class="material-symbols-outlined text-[18px] text-[#D96B27] shrink-0 mt-0.5" aria-hidden="true">warning</span>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <span class="font-title text-[13px] leading-[18px] font-semibold text-[#111827]">Cannot add to My List</span>
+                    <p class="font-body text-[12px] leading-[17px] text-[#111827]/80">Only smooth, 3–5★ rated bookings are eligible to be saved to Home Help (My List).</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1 max-w-[300px]">
+                  <h2 id="support-sheet-title" class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">Need help with this booking?</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Let our resolution team make it right via live chat or a priority callback.</p>
+                </div>
+
+                <div class="w-full flex flex-col gap-2.5 pt-gutter-xs">
+                  <!-- Disabled Add to My List CTA (re-triggers warning toast on click) -->
+                  <button
+                    id="low-rating-disabled-add-btn"
+                    type="button"
+                    aria-disabled="true"
+                    onclick="handleBlockedSaveAttempt()"
+                    class="w-full inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-md rounded-md bg-[#E5E7EB] border border-[#D1D5DB] text-[#6B7280] font-label text-label-lg cursor-not-allowed select-none"
+                  >
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">block</span>
+                    <span data-design-text-token="label-lg">Add to My List</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onclick="openLowRatingResolutionSheet()"
+                    class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-md bg-[#111827] text-white font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+                  >
+                    <span data-design-text-token="label-lg">Talk to Customer Support</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onclick="showPhoneToast('Feedback submitted')"
+                    class="w-full py-gutter-xs font-label text-label-lg text-light-on-surface underline underline-offset-4 hover:text-light-on-surface-variant transition-colors duration-state-change ease-state-change"
+                  >
+                    <span data-design-text-token="label-lg">Done</span>
+                  </button>
+                </div>
+              </section>
+            </div>
+
+            <!-- =========================================================
+                 SCREEN 2: UC HOME HELP HUB (uc_home_help_hub_2.html)
+                 ========================================================= -->
+            <div id="screen-hub" class="phone-screen hidden flex-1 overflow-y-auto bg-light-surface text-light-on-surface flex flex-col pb-24">
+              <!-- Top UC Brand Header -->
+              <header class="sticky top-0 z-10 px-page-margin pt-gutter-lg pb-gutter-md flex items-center gap-gutter-md border-b border-light-outline-variant bg-light-surface">
+                <div class="w-8 h-8 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                  <span class="font-display text-label-md tracking-tight" data-design-text-token="label-md">UC</span>
+                </div>
+                <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">UC Home Help</h1>
+              </header>
+
+              <div class="px-page-margin pt-gutter-lg flex flex-col gap-section">
+                <!-- Unified Home Services Category -->
+                <section aria-labelledby="home-services-heading" class="flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h2 id="home-services-heading" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Home Services</h2>
+                    <button
+                      type="button"
+                      onclick="openMoreServicesSheet()"
+                      class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary underline underline-offset-2 hover:text-light-primary-container transition-colors duration-state-change ease-state-change"
+                    >
+                      <span data-design-text-token="label-md">View more services</span>
+                    </button>
+                  </div>
+
+                  <div class="flex items-stretch gap-gutter-sm overflow-x-auto pb-gutter-xs no-scrollbar">
+                    <button type="button" onclick="openServiceTileSheet('Plumbing / Leaks', 'Tap leaks, clogged drains, or pipe fitting issues.')" data-component-id="card-category-tile" data-component-type="card" data-component-variant="interactive" class="shrink-0 w-[108px] rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col items-center justify-between gap-gutter-md text-center hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                      <div class="w-11 h-11 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[24px] text-light-on-surface" aria-hidden="true">build</span>
+                      </div>
+                      <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Plumbing / Leaks</span>
+                    </button>
+
+                    <button type="button" onclick="openUrgentSheet()" data-component-id="card-category-tile" data-component-type="card" data-component-variant="interactive" class="shrink-0 w-[108px] rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col items-center justify-between gap-gutter-md text-center hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                      <div class="w-11 h-11 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[24px] text-light-on-surface" aria-hidden="true">bolt</span>
+                      </div>
+                      <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Electrician / Power</span>
+                    </button>
+
+                    <button type="button" onclick="openServiceTileSheet('Cleaning', 'Deep kitchen, bathroom, or full-home sanitization.')" data-component-id="card-category-tile" data-component-type="card" data-component-variant="interactive" class="shrink-0 w-[108px] rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col items-center justify-between gap-gutter-md text-center hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                      <div class="w-11 h-11 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[24px] text-light-on-surface" aria-hidden="true">cleaning_services</span>
+                      </div>
+                      <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Cleaning</span>
+                    </button>
+
+                    <button type="button" onclick="openServiceTileSheet('Appliance Repair', 'Washing machine, microwave, or refrigerator repair.')" data-component-id="card-category-tile" data-component-type="card" data-component-variant="interactive" class="shrink-0 w-[108px] rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col items-center justify-between gap-gutter-md text-center hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                      <div class="w-11 h-11 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[24px] text-light-on-surface" aria-hidden="true">local_laundry_service</span>
+                      </div>
+                      <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Appliance Repair</span>
+                    </button>
+
+                    <button type="button" onclick="openServiceTileSheet('AC / Cooling', 'Jet service, gas refill, or cooling diagnostics.')" data-component-id="card-category-tile" data-component-type="card" data-component-variant="interactive" class="shrink-0 w-[108px] rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col items-center justify-between gap-gutter-md text-center hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                      <div class="w-11 h-11 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[24px] text-light-on-surface" aria-hidden="true">ac_unit</span>
+                      </div>
+                      <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">AC / Cooling</span>
+                    </button>
+                  </div>
+                </section>
+
+                <!-- Saved in My List (Dynamically rendered from shared state) -->
+                <section aria-labelledby="recent-saved-heading" class="flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between">
+                    <h2 id="recent-saved-heading" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Saved in My List</h2>
+                  </div>
+
+                  <div id="hub-saved-list" class="flex flex-col gap-gutter-md"></div>
+                </section>
+
+                <!-- Bottom Call Customer Support Banner -->
+                <section aria-label="Customer support">
+                  <button
+                    type="button"
+                    onclick="openCallSupportSheet()"
+                    class="w-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md text-left hover:border-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                  >
+                    <div class="flex items-center gap-gutter-md">
+                      <div class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">call</span>
+                      </div>
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Call Customer Support</span>
+                        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Speak directly with the Urban Company Home Help desk</span>
+                      </div>
+                    </div>
+                    <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+                  </button>
+                </section>
+              </div>
+            </div>
+
+            <!-- =========================================================
+                 SCREEN 1: HELP TAB (help_support_hub_2.html)
+                 ========================================================= -->
+            <div id="screen-help" class="phone-screen hidden flex-1 overflow-y-auto bg-light-surface text-light-on-surface flex flex-col pb-24">
+              <!-- Top Navigation Header -->
+              <header class="sticky top-0 z-10 px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant bg-light-surface">
+                <button type="button" onclick="switchScreen('hub')" aria-label="Back to UC Home Help" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chevron_left</span>
+                </button>
+                <h1 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Help</h1>
+                <div class="w-9 h-9" aria-hidden="true"></div>
+              </header>
+
+              <div class="px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+                <!-- Top UC Home Help · My List Card -->
+                <section aria-labelledby="pinned-list-heading">
+                  <article class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <h2 id="pinned-list-heading" class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">UC Home Help · My List</h2>
+                      <span id="help-saved-count" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">3 Saved</span>
+                    </div>
+
+                    <div class="flex items-center gap-gutter-sm">
+                      <!-- COMPONENT: chip-with-icon -->
+                      <button
+                        data-component-id="chip-with-icon"
+                        data-component-type="chip"
+                        data-component-variant="with-icon"
+                        type="button"
+                        onclick="openQuickFixFromHelp()"
+                        class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md shrink-0 hover:border-light-primary transition-colors duration-state-change ease-state-change"
+                      >
+                        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">build</span>
+                        <span data-design-text-token="label-md">Quick Fix</span>
+                      </button>
+                    </div>
+
+                    <!-- Name & Save Completed Service to My List -->
+                    <form onsubmit="saveNameFromHelp(event)" class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+                      <label for="help-save-name-input" class="font-label text-label-sm text-light-on-surface-variant">Name &amp; save completed service to My List</label>
+                      <div class="flex items-center gap-gutter-sm">
+                        <input
+                          id="help-save-name-input"
+                          type="text"
+                          value="Kitchen Plumbing · Rajesh K."
+                          onfocus="this.select()"
+                          placeholder="Enter service name (e.g. Kitchen Plumbing)"
+                          autocomplete="off"
+                          class="flex-1 min-w-0 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                        >
+                        <button
+                          id="help-save-btn"
+                          type="submit"
+                          class="px-gutter-md py-1.5 rounded-md bg-[#111827] text-white font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+                        >
+                          Save
+                        </button>
+                      </div>
+                      <div
+                        id="help-low-rating-alert"
+                        role="alert"
+                        class="hidden mt-1 rounded-md bg-[#FFF4ED] border border-[#E07A3F] px-2.5 py-2 flex items-start gap-2 text-left"
+                      >
+                        <span class="material-symbols-outlined text-[16px] text-[#D96B27] shrink-0 mt-0.5" aria-hidden="true">warning</span>
+                        <div class="flex flex-col">
+                          <span class="font-title text-[12px] leading-[16px] font-semibold text-[#111827]">Cannot add to My List</span>
+                          <span class="font-body text-[11px] leading-[15px] text-[#111827]/80">Only smooth, 3–5★ rated bookings are eligible to be saved to Home Help (My List).</span>
+                        </div>
+                      </div>
+                    </form>
+
+                    <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+                      <p id="help-saved-preview" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Rajesh K. (5.0★) · Suresh M. (4.0★) · Amit V. (3.0★)</p>
+                      <a
+                        href="#view-all-saved"
+                        onclick="event.preventDefault(); switchScreen('hub'); showPhoneToast('Viewing all saved pros in UC Home Help')"
+                        class="font-label text-label-md text-light-primary underline underline-offset-2 shrink-0"
+                        data-design-text-token="label-md"
+                      >View all</a>
+                    </div>
+                  </article>
+                </section>
+
+                <!-- Account & Support Sections -->
+                <section aria-label="Support topics" class="flex flex-col gap-gutter-md">
+                  <a href="#past-orders" onclick="event.preventDefault(); openHelpSubpage('orders')" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Past Orders</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">View completed jobs, invoices, and pro details.</span>
+                    </div>
+                    <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+                  </a>
+
+                  <a href="#saved-addresses" onclick="event.preventDefault(); openHelpSubpage('addresses')" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Saved Addresses</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Manage home locations and entry instructions.</span>
+                    </div>
+                    <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+                  </a>
+
+                  <a href="#payments-refunds" onclick="event.preventDefault(); openHelpSubpage('payments')" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Payments &amp; Refunds</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Check payment methods, receipts, and refund status.</span>
+                    </div>
+                    <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+                  </a>
+
+                  <a href="#faqs" onclick="event.preventDefault(); openHelpSubpage('faqs')" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">FAQs</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Answers on bookings, cancellations, and UC Home Help.</span>
+                    </div>
+                    <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+                  </a>
+                </section>
+
+                <!-- Bottom Call Customer Support Card -->
+                <section aria-label="Direct voice support">
+                  <button
+                    type="button"
+                    onclick="openCallSupportSheet()"
+                    class="w-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md text-left hover:border-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                  >
+                    <div class="flex items-center gap-gutter-md">
+                      <div class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">call</span>
+                      </div>
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Call Customer Support</span>
+                        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Speak directly with the Urban Company Home Help desk</span>
+                      </div>
+                    </div>
+                    <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+                  </button>
+                </section>
+              </div>
+            </div>
+
+            <!-- =========================================================
+                 HELP SUB-PAGE 1: PAST ORDERS
+                 ========================================================= -->
+            <div id="screen-help-orders" class="phone-screen hidden flex-1 overflow-y-auto bg-light-surface text-light-on-surface flex flex-col pb-24">
+              <header class="sticky top-0 z-10 px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant bg-light-surface">
+                <button type="button" onclick="switchScreen('help')" aria-label="Back to Help" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+                </button>
+                <h1 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Past Orders</h1>
+                <div class="w-9 h-9" aria-hidden="true"></div>
+              </header>
+
+              <div class="px-page-margin pt-gutter-lg flex flex-col gap-gutter-md">
+                <p class="font-body text-body-sm text-light-on-surface-variant">3 completed home-care bookings</p>
+
+                <!-- Order 1 -->
+                <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <div class="flex items-start gap-gutter-md min-w-0">
+                      <div class="w-10 h-10 rounded-full bg-light-surface-container-low flex items-center justify-center shrink-0 mt-0.5">
+                        <span class="material-symbols-outlined text-[20px] text-light-on-surface" aria-hidden="true">plumbing</span>
+                      </div>
+                      <div class="flex flex-col gap-0.5 min-w-0">
+                        <h2 class="font-title text-title-sm text-light-on-surface">Plumbing Repair · Rajesh K.</h2>
+                        <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Completed 12 days ago · <span class="font-mono text-[11px]">#UC-4829</span></p>
+                      </div>
+                    </div>
+                    <span class="font-title text-title-sm text-light-on-surface tabular-nums shrink-0">₹499</span>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface tabular-nums">
+                      <span class="material-symbols-outlined text-[13px] text-rating-gold" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+                      <span>5.0</span>
+                    </span>
+                    <div class="flex items-center gap-gutter-sm">
+                      <button type="button" onclick="showPhoneToast('Downloading invoice #UC-4829 (₹499)...')" class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-light-primary transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">download</span>
+                        <span>Download Invoice</span>
+                      </button>
+                      <button type="button" onclick="openRebookSheet('saved-plumbing-rajesh')" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors duration-state-change">
+                        Rebook
+                      </button>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Order 2 -->
+                <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <div class="flex items-start gap-gutter-md min-w-0">
+                      <div class="w-10 h-10 rounded-full bg-light-surface-container-low flex items-center justify-center shrink-0 mt-0.5">
+                        <span class="material-symbols-outlined text-[20px] text-light-on-surface" aria-hidden="true">bolt</span>
+                      </div>
+                      <div class="flex flex-col gap-0.5 min-w-0">
+                        <h2 class="font-title text-title-sm text-light-on-surface">Electrician / Power · Suresh M.</h2>
+                        <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Completed 28 days ago · <span class="font-mono text-[11px]">#UC-4714</span></p>
+                      </div>
+                    </div>
+                    <span class="font-title text-title-sm text-light-on-surface tabular-nums shrink-0">₹349</span>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface tabular-nums">
+                      <span class="material-symbols-outlined text-[13px] text-rating-gold" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+                      <span>4.0</span>
+                    </span>
+                    <div class="flex items-center gap-gutter-sm">
+                      <button type="button" onclick="showPhoneToast('Downloading invoice #UC-4714 (₹349)...')" class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-light-primary transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">download</span>
+                        <span>Download Invoice</span>
+                      </button>
+                      <button type="button" onclick="openRebookSheet('saved-electrician-suresh')" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors duration-state-change">
+                        Rebook
+                      </button>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Order 3 -->
+                <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <div class="flex items-start gap-gutter-md min-w-0">
+                      <div class="w-10 h-10 rounded-full bg-light-surface-container-low flex items-center justify-center shrink-0 mt-0.5">
+                        <span class="material-symbols-outlined text-[20px] text-light-on-surface" aria-hidden="true">local_laundry_service</span>
+                      </div>
+                      <div class="flex flex-col gap-0.5 min-w-0">
+                        <h2 class="font-title text-title-sm text-light-on-surface">Appliance Repair · Amit V.</h2>
+                        <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Completed 45 days ago · <span class="font-mono text-[11px]">#UC-4590</span></p>
+                      </div>
+                    </div>
+                    <span class="font-title text-title-sm text-light-on-surface tabular-nums shrink-0">₹699</span>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface tabular-nums">
+                      <span class="material-symbols-outlined text-[13px] text-rating-gold" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+                      <span>3.0</span>
+                    </span>
+                    <div class="flex items-center gap-gutter-sm">
+                      <button type="button" onclick="showPhoneToast('Downloading invoice #UC-4590 (₹699)...')" class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-light-primary transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">download</span>
+                        <span>Download Invoice</span>
+                      </button>
+                      <button type="button" onclick="openRebookSheet('saved-appliance-amit')" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors duration-state-change">
+                        Rebook
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- =========================================================
+                 HELP SUB-PAGE 2: SAVED ADDRESSES
+                 ========================================================= -->
+            <div id="screen-help-addresses" class="phone-screen hidden flex-1 overflow-y-auto bg-light-surface text-light-on-surface flex flex-col pb-24">
+              <header class="sticky top-0 z-10 px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant bg-light-surface">
+                <button type="button" onclick="switchScreen('help')" aria-label="Back to Help" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+                </button>
+                <h1 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Saved Addresses</h1>
+                <div class="w-9 h-9" aria-hidden="true"></div>
+              </header>
+
+              <div class="px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+                <div id="help-addresses-list" class="flex flex-col gap-gutter-md"></div>
+
+                <button
+                  type="button"
+                  onclick="openAddAddressSheet()"
+                  class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                >
+                  <span>+ Add New Address</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- =========================================================
+                 HELP SUB-PAGE 3: PAYMENTS & REFUNDS
+                 ========================================================= -->
+            <div id="screen-help-payments" class="phone-screen hidden flex-1 overflow-y-auto bg-light-surface text-light-on-surface flex flex-col pb-24">
+              <header class="sticky top-0 z-10 px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant bg-light-surface">
+                <button type="button" onclick="switchScreen('help')" aria-label="Back to Help" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+                </button>
+                <h1 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Payments &amp; Refunds</h1>
+                <div class="w-9 h-9" aria-hidden="true"></div>
+              </header>
+
+              <div class="px-page-margin pt-gutter-lg flex flex-col gap-section">
+                <!-- Refund Status Banner -->
+                <section aria-label="Refund status">
+                  <div class="rounded-lg bg-success-container border border-success/20 p-gutter-md flex items-center gap-gutter-md">
+                    <div class="w-9 h-9 rounded-full bg-light-surface-container-lowest flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[20px] text-success" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+                    </div>
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-title text-title-sm text-on-success-container">No active refunds</span>
+                      <span class="font-body text-body-sm text-on-success-container/80">All completed bookings are settled with no pending refund requests.</span>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Saved Payment Methods -->
+                <section aria-labelledby="saved-methods-heading" class="flex flex-col gap-gutter-md">
+                  <h2 id="saved-methods-heading" class="font-headline text-title-md text-light-on-surface">Saved Payment Methods</h2>
+
+                  <div class="flex flex-col gap-gutter-sm">
+                    <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                      <div class="flex items-center gap-gutter-md min-w-0">
+                        <div class="w-10 h-10 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
+                          <span class="material-symbols-outlined text-[20px] text-light-on-surface" aria-hidden="true">account_balance</span>
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                          <span class="font-title text-title-sm text-light-on-surface">UPI</span>
+                          <span class="font-mono text-mono-sm text-light-on-surface-variant truncate">rajesh@okicici</span>
+                        </div>
+                      </div>
+                      <span class="px-2 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant shrink-0">Primary</span>
+                    </div>
+
+                    <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                      <div class="flex items-center gap-gutter-md min-w-0">
+                        <div class="w-10 h-10 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
+                          <span class="material-symbols-outlined text-[20px] text-light-on-surface" aria-hidden="true">credit_card</span>
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                          <span class="font-title text-title-sm text-light-on-surface">Visa ending in 4821</span>
+                          <span class="font-body text-body-sm text-light-on-surface-variant">Saved debit/credit card</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Recent Payment Receipts -->
+                <section aria-labelledby="recent-receipts-heading" class="flex flex-col gap-gutter-md">
+                  <h2 id="recent-receipts-heading" class="font-headline text-title-md text-light-on-surface">Recent Payment Receipts</h2>
+
+                  <div class="flex flex-col gap-gutter-sm">
+                    <button type="button" onclick="showPhoneToast('Receipt #UC-4829 · ₹499 Paid via UPI')" class="w-full text-left rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+                      <div class="flex flex-col gap-0.5">
+                        <span class="font-title text-title-sm text-light-on-surface"><span class="font-mono text-mono-sm">#UC-4829</span> · Plumbing Repair</span>
+                        <span class="font-body text-body-sm text-light-on-surface-variant">12 days ago · UPI</span>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="font-title text-title-sm text-light-on-surface tabular-nums">₹499</span>
+                        <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Paid</span>
+                      </div>
+                    </button>
+
+                    <button type="button" onclick="showPhoneToast('Receipt #UC-4714 · ₹349 Paid via UPI')" class="w-full text-left rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+                      <div class="flex flex-col gap-0.5">
+                        <span class="font-title text-title-sm text-light-on-surface"><span class="font-mono text-mono-sm">#UC-4714</span> · Electrician / Power</span>
+                        <span class="font-body text-body-sm text-light-on-surface-variant">28 days ago · UPI</span>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="font-title text-title-sm text-light-on-surface tabular-nums">₹349</span>
+                        <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Paid</span>
+                      </div>
+                    </button>
+
+                    <button type="button" onclick="showPhoneToast('Receipt #UC-4590 · ₹699 Paid via Visa 4821')" class="w-full text-left rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+                      <div class="flex flex-col gap-0.5">
+                        <span class="font-title text-title-sm text-light-on-surface"><span class="font-mono text-mono-sm">#UC-4590</span> · Appliance Repair</span>
+                        <span class="font-body text-body-sm text-light-on-surface-variant">45 days ago · Visa 4821</span>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="font-title text-title-sm text-light-on-surface tabular-nums">₹699</span>
+                        <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Paid</span>
+                      </div>
+                    </button>
+                  </div>
+                </section>
+              </div>
+            </div>
+
+            <!-- =========================================================
+                 HELP SUB-PAGE 4: FAQs
+                 ========================================================= -->
+            <div id="screen-help-faqs" class="phone-screen hidden flex-1 overflow-y-auto bg-light-surface text-light-on-surface flex flex-col pb-24">
+              <header class="sticky top-0 z-10 px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant bg-light-surface">
+                <button type="button" onclick="switchScreen('help')" aria-label="Back to Help" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+                </button>
+                <h1 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">FAQs</h1>
+                <div class="w-9 h-9" aria-hidden="true"></div>
+              </header>
+
+              <div class="px-page-margin pt-gutter-lg flex flex-col gap-gutter-md">
+                <p class="font-body text-body-sm text-light-on-surface-variant">Common questions about bookings, cancellations, and UC Home Help.</p>
+
+                <div id="help-faqs-list" class="flex flex-col gap-gutter-sm">
+                  <!-- FAQ 1 (expanded by default) -->
+                  <article class="faq-item is-open rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+                    <button type="button" aria-expanded="true" onclick="toggleFaqItem(this)" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low transition-colors">
+                      <span class="font-title text-title-sm text-light-on-surface">How does UC Home Help · My List work?</span>
+                      <span class="faq-chevron material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0 transition-transform duration-150" aria-hidden="true">expand_more</span>
+                    </button>
+                    <div class="faq-answer px-gutter-md pb-gutter-md pt-0 font-body text-body-sm text-light-on-surface-variant leading-relaxed">
+                      After any incident-free booking rated 3–5★, you can save that service and pro to UC Home Help · My List. It keeps your trusted pros right inside the app for instant Live Chat and quick rebooking—no searching required.
+                    </div>
+                  </article>
+
+                  <!-- FAQ 2 -->
+                  <article class="faq-item rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+                    <button type="button" aria-expanded="false" onclick="toggleFaqItem(this)" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low transition-colors">
+                      <span class="font-title text-title-sm text-light-on-surface">Why wasn't my booking added automatically?</span>
+                      <span class="faq-chevron material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0 transition-transform duration-150" aria-hidden="true">expand_more</span>
+                    </button>
+                    <div class="faq-answer hidden px-gutter-md pb-gutter-md pt-0 font-body text-body-sm text-light-on-surface-variant leading-relaxed">
+                      Only 3–5★ incident-free ratings show the opt-in prompt to join My List. Bookings rated 1–2★ skip the opt-in and route directly to Customer Support so our resolution team can address the issue first.
+                    </div>
+                  </article>
+
+                  <!-- FAQ 3 -->
+                  <article class="faq-item rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+                    <button type="button" aria-expanded="false" onclick="toggleFaqItem(this)" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low transition-colors">
+                      <span class="font-title text-title-sm text-light-on-surface">How do I message a Pro or Home Help specialist?</span>
+                      <span class="faq-chevron material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0 transition-transform duration-150" aria-hidden="true">expand_more</span>
+                    </button>
+                    <div class="faq-answer hidden px-gutter-md pb-gutter-md pt-0 font-body text-body-sm text-light-on-surface-variant leading-relaxed">
+                      Open UC Home Help and tap Live Chat on any saved pro card. Your prior booking context is attached automatically and a Home Help specialist joins in under a minute.
+                    </div>
+                  </article>
+
+                  <!-- FAQ 4 -->
+                  <article class="faq-item rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+                    <button type="button" aria-expanded="false" onclick="toggleFaqItem(this)" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low transition-colors">
+                      <span class="font-title text-title-sm text-light-on-surface">What is the cancellation and rebooking policy?</span>
+                      <span class="faq-chevron material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0 transition-transform duration-150" aria-hidden="true">expand_more</span>
+                    </button>
+                    <div class="faq-answer hidden px-gutter-md pb-gutter-md pt-0 font-body text-body-sm text-light-on-surface-variant leading-relaxed">
+                      Rescheduling or cancelling is free up to 2 hours before your scheduled arrival slot. Rebooking any saved pro uses standard Urban Company rate-card pricing with no extra fees.
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <!-- Native Urban Company Bottom Navigation (shown on Hub & Help screens) -->
+            <nav id="phone-bottom-nav" aria-label="Urban Company primary navigation" class="hidden absolute bottom-0 left-0 right-0 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-md py-gutter-sm z-20">
+              <ul class="grid grid-cols-4 items-center">
+                <li>
+                  <a href="#home" onclick="event.preventDefault(); switchScreen('hub')" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Home</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#bookings" onclick="event.preventDefault(); switchScreen('optin')" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span>
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Bookings</span>
+                  </a>
+                </li>
+                <li>
+                  <a id="nav-help-link" href="#help" aria-current="page" onclick="event.preventDefault(); toggleHubAndHelp()" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-primary">
+                    <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">help</span>
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Help</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#account" onclick="event.preventDefault(); showPhoneToast('Account settings')" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Account</span>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+
+            <!-- In-Phone Interactive Bottom Sheet Overlay -->
+            <div
+              id="action-sheet-backdrop"
+              class="hidden absolute inset-0 bg-light-on-surface/45 z-40 flex items-end justify-center"
+              onclick="if (event.target === this) closeSheet()"
+            >
+              <div
+                id="action-sheet-panel"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="sheet-title"
+                class="sheet-panel w-full bg-light-surface-container-lowest text-light-on-surface rounded-t-xl p-gutter-lg flex flex-col gap-gutter-md shadow-xl max-h-[82%] overflow-y-auto"
+              >
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <h3 id="sheet-title" class="font-headline text-headline-md text-light-on-surface leading-snug" data-design-text-token="headline-md">Live Support</h3>
+                    <p id="sheet-desc" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Connected to your Urban Company Home Help account.</p>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="closeSheet()"
+                    aria-label="Close panel"
+                    class="w-9 h-9 rounded-full bg-light-surface-container-low flex items-center justify-center text-light-on-surface hover:bg-light-surface-container shrink-0 transition-colors"
+                  >
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+                  </button>
+                </div>
+                <div id="sheet-body" class="flex flex-col gap-gutter-sm"></div>
+              </div>
+            </div>
+
+            <!-- In-Phone Toast Notification -->
+            <div
+              id="phone-toast"
+              role="status"
+              aria-live="polite"
+              class="hidden absolute bottom-20 left-1/2 -translate-x-1/2 z-50 max-w-[358px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-md shadow-lg flex items-center gap-2.5 whitespace-nowrap"
+            >
+              <span id="phone-toast-icon" class="hidden material-symbols-outlined text-[16px] text-[#D96B27] shrink-0" aria-hidden="true">warning</span>
+              <span id="phone-toast-text" class="truncate" data-design-text-token="label-md">Ready</span>
+              <button
+                id="phone-toast-undo"
+                type="button"
+                onclick="undoDeleteSavedItem()"
+                class="hidden font-label text-label-md text-white underline underline-offset-2 hover:text-white/80 shrink-0 focus-visible:outline-none"
+              >
+                Undo
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
